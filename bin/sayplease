@@ -1,0 +1,4 @@
+#!/bin/sh
+# sayplease open | status | run NAME="Key in SayPlease" -- program arguments
+here=$(dirname "$(dirname "$(readlink -f "$0")")")
+PYTHONPATH="$here" exec "$here/.venv/bin/python" -m sayplease.cli "$@"

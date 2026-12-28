@@ -1,0 +1,4 @@
+#!/bin/sh
+# started by Chrome for the SayPlease extension
+here=$(dirname "$(dirname "$(readlink -f "$0")")")
+exec "$here/.venv/bin/python" "$here/sayplease/host.py"
