@@ -87,6 +87,7 @@
 /* two: the wallet stands open on the left, the card that was taken out lies on the right */
 .shell:not(.one) { display: grid; grid-template-columns: 392px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 .shell:not(.one) .side { background: rgb(var(--shade) / .045); }
+.shell:not(.one) .list.long .group { background: linear-gradient(rgb(var(--shade) / .045) 0 0), var(--grain), var(--fog); } /* the same shade as what it sticks to */
 .shell:not(.one) .tabs { margin-inline: 10px; }
 .shell:not(.one) .item:not(.from) .page-top { display: none; } /* the list is right there */
 .shell:not(.one) .page { padding-top: 34px; }
