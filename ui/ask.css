@@ -1,0 +1,164 @@
+/* the question: a helper asks on a slip of paper; the card it wants stands in the pocket of the wallet, and the answers are on the leather */
+#over { position: fixed; inset: 0; z-index: 20; }
+#over:empty { display: none; }
+.ask { height: 100%; background: var(--fog) var(--grain); }
+/* placed by the height of the window alone, so the bubble stands where it stood while locked */
+.ask-in { --lift: max(0px, min(22vh, (100vh - 560px) / 2.4)); width: 100%; max-width: 488px; height: 100%; margin: 0 auto; padding: var(--lift) 24px 0; display: flex; flex-direction: column; min-height: 0; }
+.brand { flex: none; display: flex; align-items: center; height: 48px; margin-left: -2px; }
+.brand img { height: 36px; }
+.bubble { position: relative; flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 8px 0; background: var(--paper); color: var(--ink); border-radius: 16px; box-shadow: var(--flat); }
+.bubble::after { content: ""; position: absolute; left: 26px; bottom: -13px; width: 22px; height: 14px; background: var(--paper); clip-path: polygon(0 0, 100% 0, 14% 100%, 0 92%); }
+.ask-body { min-height: 0; overflow-y: auto; padding: 9px 22px; display: flex; flex-direction: column; gap: 5px; overflow-anchor: none; border-block: 1px solid transparent; }
+.ask-body::-webkit-scrollbar-thumb { background-color: var(--line); }
+.ask-body.above { border-top-color: var(--line); }
+.ask-body.below { border-bottom-color: var(--line); }
+.ask-body > * { flex: none; }
+.ask-body:focus-visible { outline-offset: -3px; border-radius: 12px; }
+.ask-in .bubble h1 { font-size: 19px; letter-spacing: -0.01em; }
+.address { font-size: 16px; line-height: 1.15; overflow-wrap: anywhere; user-select: text; }
+.address strong { font-size: clamp(22px, calc(505px / var(--n, 12)), 36px); font-weight: 700; letter-spacing: -0.025em; }
+.address .dim, .pageurl { color: var(--muted); }
+.pageurl { font-size: 14px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pageurl.whole { white-space: normal; overflow-wrap: anywhere; }
+.command { font: 400 14px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; padding: 4px 0 2px; }
+.speaker { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 15px 0 0 58px; line-height: 1.35; overflow-wrap: anywhere; }
+.speaker strong { font-weight: 600; font-size: 16px; }
+.speaker span { font-size: 14px; color: var(--muted); }
+.warn { flex: none; display: flex; gap: 10px; margin-top: 8px; color: var(--danger); font-weight: 600; font-size: 15px; line-height: 1.35; }
+.warn span { min-width: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+
+/* a linked app asks. The code to compare lies alone on its own slip, in letters of one width; the address stays the largest address */
+.why { font-size: 17px; line-height: 1.4; overflow-wrap: anywhere; }
+.paircode { flex: none; margin-top: 10px; padding: 7px 0 8px; text-align: center; font: 400 31px/1.15 var(--mono); letter-spacing: .07em; background: var(--paper); border-radius: 12px; box-shadow: var(--flat); user-select: text; overflow-wrap: anywhere; }
+.paircode + .warn { font-size: 14px; }
+/* what cannot be taken back is said on the leather, right above the answer */
+.must { font-size: 18px; line-height: 1.3; font-weight: 680; letter-spacing: -0.01em; text-wrap: balance; padding: 3px 0 5px; }
+/* nothing in the wallet fits: the place is empty */
+.offer.gap { background: none; color: var(--ink); box-shadow: none; border: 2px dashed var(--edge); border-bottom: 0; }
+
+/* the cards: the room between the paper and the pocket is theirs, so there is never a hole */
+.stand { flex: 1 1 0; display: flex; flex-direction: column; padding-top: 10px; }
+.offer { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; min-height: 62px; margin: 0 2px; padding: 9px 50px 22px 18px; border-radius: 16px 16px 0 0; background: var(--c) var(--grain); color: var(--f); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), var(--in-stack); }
+.offer .who { flex: none; line-height: 1.25; overflow-wrap: anywhere; }
+.offer strong { font-size: 23px; font-weight: 680; letter-spacing: -0.022em; }
+.offer .who span { font-size: 14px; }
+/* a very long name is set smaller, so the address above it keeps its room */
+.offer .who strong.long { font-size: 19px; }
+.offer .kind { position: absolute; right: 16px; top: 13px; width: 24px; height: 24px; }
+.choices { flex: 1 0 auto; display: flex; flex-direction: column; border: 0; min-width: 0; }
+/* each card stands behind the next one; the chosen one is drawn up further and is as wide as the pocket takes */
+.choices .offer { flex: 1 0 auto; min-height: 56px; margin: 0 10px -16px; padding: 5px 44px 17px 15px; cursor: pointer; }
+.choices .offer:last-child { margin-bottom: 0; }
+.choices .who { line-height: 1.2; }
+.choices strong { font-size: 15px; }
+.offer.key { min-height: 62px; }
+.offer.key strong { font-size: 18px; }
+.choices .offer.chosen { flex-grow: 2.4; margin-inline: 0; padding: 6px 50px 18px 18px; min-height: 66px; }
+.choices .chosen strong { font-size: 20px; }
+.choices input[type=radio] { position: absolute; right: 16px; top: 9px; width: 22px; height: 22px; border: 2px solid var(--f); background: transparent; outline: none; }
+.choices .chosen input[type=radio] { right: 18px; top: 13px; width: 26px; height: 26px; }
+.choices input[type=radio]:checked { background: var(--f); }
+.choices input[type=radio]:checked::after { width: 6px; height: 12px; border: solid var(--c); border-width: 0 3px 3px 0; border-radius: 0; background: none; transform: translateY(-2px) rotate(45deg); }
+/* two colours of ring, so it shows on every card */
+.choices .offer:has(:focus-visible) { box-shadow: inset 0 0 0 3px var(--cobalt), inset 0 0 0 5px var(--paper); }
+.stand.lots { overflow-y: auto; min-height: 120px; }
+.lots .offer:last-child { min-height: 68px; } /* the lip of the pocket covers its end */
+.lots .offer.chosen:last-child { min-height: 80px; }
+
+/* the pocket: it comes up from the bottom edge of the window */
+.ask-foot { position: relative; z-index: 2; flex: none; margin: -16px -24px 0; padding: 17px 24px 10px; display: flex; flex-direction: column; gap: 7px; background: var(--leather) var(--grain); color: var(--on-leather); border-radius: 22px 22px 0 0; box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 -4px 14px rgb(var(--shade) / .3); }
+.ask-foot::before, .sewn { content: ""; position: absolute; inset: 6px 6px -2px; border: 1px dashed var(--stitch); border-bottom: 0; border-radius: 17px 17px 0 0; pointer-events: none; }
+.ask-foot > :not(.sewn) { position: relative; }
+/* the lip is sewn from left to right while the buttons sleep; when it is closed they are awake */
+.sewn { bottom: auto; height: 22px; border-width: 2px 2px 0; border-color: var(--on-leather); clip-path: inset(0 100% 0 0); }
+.arming .sewn { animation: sew .7s linear forwards; }
+@keyframes sew { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .arming .sewn { animation: sew 1ms .7s forwards; } }
+.ask-foot :focus-visible { outline-color: var(--on-leather); }
+.pair { display: flex; gap: 8px; }
+.pair .btn { flex: 1; }
+.pair .btn:first-child:not(:only-child) { flex: 2.2; }
+.ask-foot .btn.wide { min-height: 44px; }
+.ask-foot .btn { background: transparent; color: var(--on-leather); box-shadow: inset 0 0 0 1px var(--stitch); }
+.ask-foot .btn:hover { background: var(--leather-up); }
+.ask-foot .btn.primary { background: var(--paper); color: var(--ink); box-shadow: 0 2px 6px rgb(var(--shade) / .4); min-height: 48px; font-size: 18px; }
+.ask-foot .btn.primary:hover { background: var(--frost); }
+.ask-foot .btn.wide[aria-disabled="true"] { cursor: default; color: var(--leather-soft); background: var(--leather-up); box-shadow: none; }
+.meaning { color: var(--leather-soft); font-size: 14px; line-height: 1.35; text-wrap: pretty; }
+.meaning strong { color: var(--on-leather); font-weight: 600; }
+
+/* a tall window: one thing, paper over a wallet front that is closed at the bottom too */
+@media (min-height: 660px) {
+  .ask-in { padding-bottom: 28px; }
+  .from-app:has(.paircode) { --lift: max(0px, min(18vh, (100vh - 690px) / 2.4)); }
+  .stand { flex: 0 0 auto; padding-top: 22px; }
+  .stand.lots { flex: 0 100 auto; min-height: 200px; }
+  .offer.key { min-height: 100px; }
+  .offer.key strong { font-size: 21px; }
+  div.offer:not(.key) { min-height: 164px; }
+  .offer { padding-top: 14px; padding-left: 22px; }
+  div.offer:not(.key) strong { font-size: 26px; }
+  .choices strong { font-size: 17px; }
+  .choices .chosen strong { font-size: 24px; }
+  .offer .kind { top: 18px; right: 20px; }
+  .choices .offer { min-height: 70px; padding-top: 12px; }
+  .choices .offer.chosen { min-height: 104px; padding-top: 14px; }
+  .choices input[type=radio] { top: 15px; }
+  .choices .chosen input[type=radio] { top: 18px; }
+  .from-app .paircode ~ .stand div.offer { min-height: 112px; }
+  .ask-foot { margin-inline: -10px; padding: 20px 22px 20px; border-radius: 22px 22px 30px 30px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), inset 0 -3px 0 rgb(var(--shade) / .45), 0 -4px 14px rgb(var(--shade) / .3), 0 18px 28px -10px rgb(var(--shade) / .42); }
+  .ask-foot::before { bottom: 7px; border-bottom: 1px dashed var(--stitch); border-radius: 17px 17px 24px 24px; }
+}
+
+/* the answered question on its way out, see handOver */
+#fx:has(.said-stage) { z-index: 25; }
+body:has(#fx .said-stage) #toast { visibility: hidden; }
+.said-stage, .mouth { position: fixed; inset: 0; }
+.said-stage.whole { background: var(--fog) var(--grain); }
+.said-stage .center { height: 100%; }
+.said-stage .ghost.ask { background: none; }
+.said-stage:not(.whole) .ghost.ask { background: var(--fog) var(--grain); }
+.said-stage .stand { overflow: hidden; }
+.said-stage .ghost.ask-foot { overflow: hidden; }
+.said-stage .ghost.offer { display: flex; }
+.said-stage label.offer.ghost { box-shadow: var(--lifted); }
+
+/* low windows. The bubble and speaker rules hold while locked too, so nothing moves at the unlock. */
+@media (max-height: 540px) {
+  .offer .who strong.long { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 17px; }
+  .brand { height: 40px; }
+  .from-app:has(.paircode) .brand { height: 10px; visibility: hidden; } /* the code needs the room */
+  .ask-body { padding-block: 7px; }
+  .speaker { padding-top: 13px; }
+  .stand { padding-top: 8px; }
+}
+@media (max-height: 460px) {
+  .brand { height: 4px; visibility: hidden; }
+  .bubble { padding: 2px 0; }
+  .ask-in .bubble h1 { font-size: 18px; }
+  .ask-body { gap: 2px; padding: 4px 18px; }
+  .address strong { font-size: clamp(22px, calc(480px / var(--n, 12)), 28px); }
+  .pageurl { line-height: 1.3; }
+  .command { font-size: 14px; line-height: 1.4; }
+  .speaker { padding-top: 10px; line-height: 1.25; }
+  .warn { margin-top: 5px; font-size: 14px; line-height: 1.3; }
+  .paircode { margin-top: 6px; padding: 4px 0 5px; font-size: 27px; }
+  .must { font-size: 17px; padding: 0 0 3px; }
+  .paircode ~ .stand .offer { min-height: 48px; padding-bottom: 18px; }
+  .paircode ~ .stand .offer strong { font-size: 16px; }
+  .paircode ~ .stand .who { flex-flow: row wrap; align-items: baseline; gap: 0 10px; }
+  .stand { padding-top: 5px; margin-inline: -8px; }
+  .stand.lots { min-height: 96px; }
+  .offer strong { font-size: 19px; }
+  .offer.key { min-height: 52px; padding: 8px 44px 22px 16px; }
+  .offer.key strong { font-size: 16px; }
+  .offer.key .kind { top: 9px; right: 14px; }
+  .choices .offer { min-height: 55px; padding: 3px 42px 17px 14px; }
+  .choices strong, .choices .chosen strong { font-size: 15px; }
+  .choices .offer.chosen { min-height: 60px; padding-top: 5px; }
+  .choices .chosen input[type=radio] { top: 7px; width: 22px; height: 22px; right: 16px; }
+  .choices input[type=radio] { top: 7px; }
+  .ask-foot { padding-block: 12px 5px; gap: 4px; }
+  .ask-foot .btn.wide, .ask-foot .btn.primary { min-height: 40px; }
+  .meaning { line-height: 1.25; }
+}

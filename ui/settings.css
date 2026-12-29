@@ -1,0 +1,62 @@
+/* settings */
+.step { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 8px; margin: 0 -8px; width: calc(100% + 16px); border-radius: var(--r); }
+.step:hover { background: var(--frost); }
+.step > span { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.4; overflow-wrap: anywhere; }
+.step strong { font-weight: 400; }
+.step > .i { color: var(--muted); }
+
+/* every group on its own sheet, a line between what is in it */
+.settings .group-box > * + * { border-top: 1px solid var(--fog); }
+.settings .group-box > .step { margin: 0 -16px; width: calc(100% + 32px); padding: 9px 16px; border-radius: 0; }
+.settings .group-box > .step:first-child { border-radius: 16px 16px 0 0; }
+.settings .group-box > .step:last-child { border-radius: 0 0 16px 16px; }
+.settings .step > .i:first-child { color: var(--ink); width: 22px; height: 22px; }
+.settings .step strong { font-weight: 600; }
+.settings .step:focus-visible { outline-offset: -3px; }
+.answers { padding: 12px 0 14px; }
+.answers .segments { padding: 0; margin: 0; }
+.sublist { padding-top: 18px; }
+.sublist h3 { padding: 0 4px; }
+.sublist > p { margin: 2px 0 0; padding: 0 4px; }
+
+/* staying open: what it means, then what it costs, both as calm; the passphrase is asked for under them */
+.stay small > span { display: block; }
+.stay small > span + span { margin-top: 6px; }
+.stay-ask { display: flex; flex-direction: column; gap: 8px; padding: 2px 0 14px; }
+
+/* what can be taken out again */
+.outlist { list-style: none; margin-top: 8px; }
+.outlist li { display: flex; align-items: center; gap: 13px; min-height: 60px; padding: 8px 0; overflow: hidden; }
+.outlist li + li { border-top: 1px solid var(--fog); }
+.outlist li > .btn { margin-right: -8px; }
+.outlist li.none { min-height: 52px; }
+.outlist .name { font-weight: 600; }
+.outlist .name, .outlist .sub { white-space: normal; overflow-wrap: anywhere; }
+/* a helper is somebody: each has a slip of its own, with a round of leather for a face */
+.slips { display: flex; flex-direction: column; gap: 10px; }
+.slips li { flex: none; padding: 11px 16px; background: var(--paper); border-radius: 16px; box-shadow: var(--flat); }
+.slips li + li { border: 0; }
+.seal { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--leather) var(--grain); color: var(--on-leather); font-weight: 650; font-size: 16px; outline: 1px dashed var(--stitch); outline-offset: -5px; }
+
+/* the passphrase and the recovery key: what is typed lies on a sheet */
+.typed { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.newkey, .secrets { display: flex; flex-direction: column; gap: 16px; }
+.tall-form > .secrets { flex: 1; gap: 4px; }
+.tall-form .actions { margin-top: 0; border-top: 0; background: var(--fog) var(--grain); }
+.typed .control { display: flex; flex-direction: column; gap: 6px; }
+.newkey .paper { max-width: none; box-shadow: var(--lifted); }
+
+/* linked apps: each on a sheet of its own */
+.links { gap: 16px; }
+.linked-app { padding: 14px 16px 6px; overflow: clip; flex: none; }
+.link-top { display: flex; align-items: flex-start; gap: 13px; }
+.link-top .who { flex: 1; min-width: 0; }
+.link-top .sub { white-space: normal; overflow-wrap: anywhere; }
+.link-top .btn { margin: -4px -8px 0 0; }
+.linked-app .sublist { padding-top: 12px; }
+.linked-app .sublist h3 { padding: 0; font-size: 14px; color: var(--muted); }
+.linked-app .outlist { margin-top: 0; }
+.linked-app .outlist li { min-height: 48px; }
+.linked-app .refused { padding: 12px 0 10px; white-space: normal; }
+.linkbox > .edit { gap: 16px; }
+.linkcode { font-size: 22px; letter-spacing: .08em; }

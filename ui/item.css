@@ -1,0 +1,57 @@
+/* One card, out of the wallet, and what is written about it. */
+.bigcard { position: relative; flex: none; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 8px; min-height: 196px; padding: 20px 12px 18px 22px; border-radius: 20px; background: var(--c) var(--grain); color: var(--f); box-shadow: var(--lifted); }
+.card-words { flex: 1 1 160px; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.bigcard h1 { font-size: 32px; line-height: 1.12; font-weight: 690; letter-spacing: -0.03em; }
+.bigcard h1.long { font-size: 24px; line-height: 1.18; letter-spacing: -0.02em; }
+.card-more { overflow-wrap: anywhere; font-size: 16px; }
+.bigcard:not(.bank, .writing) .card-more { margin-right: -140px; }
+.card-tools { display: flex; margin-top: -9px; }
+.bigcard .icon { color: inherit; }
+.bigcard .icon:hover { background: rgb(127 127 127 / .26); color: inherit; }
+.bigcard :focus-visible { outline-color: currentColor; }
+/* a bank card carries its numbers itself */
+.bigcard.bank .card-words { flex-basis: 200px; }
+.card-numbers { flex-basis: 100%; margin-top: 22px; }
+.card-numbers .field { min-height: 0; padding: 4px 0; border: 0; }
+.card-numbers .label, .card-numbers .value, .card-numbers .value.hidden { color: inherit; }
+.card-numbers .label { opacity: .85; }
+.card-numbers .number .value { font-size: 23px; line-height: 1.4; white-space: nowrap; }
+.card-numbers .acts { margin-right: 0; }
+.card-row { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 8px; }
+.card-row > .field { flex: 1 1 auto; }
+.card-row .field-text { flex-basis: auto; }
+.item > .btn.wide { flex: none; }
+
+/* time that runs out, as a ring */
+.clock { position: relative; display: grid; place-items: center; width: 40px; height: 40px; }
+.clock.off { visibility: hidden; }
+.ring { position: absolute; inset: 3px; width: 34px; height: 34px; transform: rotate(-90deg); fill: none; stroke-width: 3; }
+.ring .track { stroke: var(--mist); }
+.ring .arc { stroke: var(--cobalt); stroke-dasharray: 94.25; transition: stroke-dashoffset 1s linear; }
+.icon .ring { inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); stroke-width: 2.4; }
+.icon .ring .arc { animation: runout 20s linear forwards; }
+.bigcard .ring .track { stroke: rgb(127 127 127 / .3); }
+.bigcard .ring .arc { stroke: currentColor; }
+@keyframes runout { to { stroke-dashoffset: 94.25; } }
+.left { font-size: 14px; font-variant-numeric: tabular-nums; }
+
+.problem { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 0 -16px; padding: 12px 16px; border-bottom: 1px solid var(--fog); background: var(--danger-soft); color: var(--danger); }
+.problem:last-child { margin-bottom: -2px; border-radius: 0 0 16px 16px; border: 0; }
+.problem p { flex: 1 1 180px; font-weight: 600; }
+.problem .btn { color: var(--ink); }
+.sites { list-style: none; overflow-wrap: anywhere; }
+.allow-helpers > .switch, .item .ask-line { background: var(--paper); padding-inline: 16px; box-shadow: var(--flat); }
+.allow-helpers > .switch:first-of-type { border-radius: 16px 16px 0 0; }
+.allow-helpers > .switch:last-of-type { border-radius: 0 0 16px 16px; border-top: 1px solid var(--fog); }
+.allow-helpers > .switch:only-of-type { border-radius: 16px; border: 0; }
+.item .ask-line { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-radius: 16px; padding-block: 12px; }
+.times { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.times > * { max-width: 100%; }
+.times > div { width: 100%; }
+.times > .btn { margin-left: -12px; }
+@media (max-height: 540px) {
+  .bigcard { min-height: 118px; padding-block: 14px; }
+  .card-words { gap: 8px; }
+  .bigcard h1 { font-size: 26px; }
+  .card-numbers { margin-top: 10px; }
+}

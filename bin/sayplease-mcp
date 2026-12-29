@@ -1,4 +1,5 @@
 #!/bin/sh
 # SayPlease's door for Claude
 here=$(dirname "$(dirname "$(readlink -f "$0")")")
-PYTHONPATH="$here" exec "$here/.venv/bin/python" -m sayplease.mcp
+unset LD_PRELOAD LD_LIBRARY_PATH LD_AUDIT
+exec "$here/.venv/bin/python" -I "$here/sayplease/mcp.py"

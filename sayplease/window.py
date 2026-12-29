@@ -21,20 +21,34 @@ def seal_env(env):
     env["QTWEBENGINE_CHROMIUM_FLAGS"] = ("--force-webrtc-ip-handling-policy=disable_non_proxied_udp --proxy-server=socks5://127.0.0.1:1 --proxy-bypass-list=<-loopback> --disable-background-networking --no-pings")
 
 
-class Pipe(threading.Thread):
-    """Requests to the engine, one after another, off the drawing thread."""
+class Pipe:
+    """Requests to the engine off the drawing thread. Each carries its number, because a slow one (looking up sites, leaks) is answered when it is done."""
     def __init__(self, answer):
-        super().__init__(daemon=True)
-        self.q, self.answer = queue.Queue(), answer
-    def ask(self, i, d): self.q.put((i, d))
-    def run(self):
+        self.q, self.answer, self.waiting, self.lk, self.dead = queue.Queue(), answer, set(), threading.Lock(), False
+    def start(self):
+        for f in (self._send, self._hear): threading.Thread(target=f, daemon=True).start()
+    def ask(self, i, d):
+        with self.lk:
+            if not self.dead: self.waiting.add(i); return self.q.put((i, d))
+        self.answer(i, GONE)
+    def _done(self, i, line):
+        with self.lk:
+            if i not in self.waiting: return
+            self.waiting.discard(i)
+        self.answer(i, line)
+    def _send(self):
         while True:
             i, d = self.q.get()
-            try:
-                sys.stdout.write(json.dumps(d) + "\n"); sys.stdout.flush()
-                line = sys.stdin.readline().strip() or GONE
-            except (OSError, ValueError): line = GONE
-            self.answer(i, line)
+            try: sys.stdout.write(json.dumps({**d, "_i": i}) + "\n"); sys.stdout.flush()
+            except (OSError, ValueError): self._done(i, GONE)
+    def _hear(self):
+        try:
+            for line in iter(sys.stdin.readline, ""):
+                d = json.loads(line)
+                self._done(d.pop("_i", None), json.dumps(d))
+        except (OSError, ValueError, AttributeError): pass
+        with self.lk: self.dead, left = True, list(self.waiting)
+        for i in left: self._done(i, GONE)
 
 
 def main(start="", drive=None):
@@ -49,10 +63,10 @@ def main(start="", drive=None):
     E.QWebEngineUrlScheme.registerScheme(s)
     os.environ["QT_QPA_PLATFORMTHEME"] = "xdgdesktopportal"                        # the desktop's own window for picking a file
     app = QtWidgets.QApplication(sys.argv[:1])
-    app.setStyle("Fusion")                                                          # and if there is none: Qt's, light on dark
+    app.setStyle("Fusion")                                                          # and if there is none: Qt's, in the colours of the page
     R, C = QtGui.QPalette.ColorRole, QtGui.QColor
     look = QtGui.QPalette()
-    for role, color in ((R.Window, "#17191a"), (R.Base, "#101113"), (R.AlternateBase, "#1b1d1f"), (R.Button, "#232627"), (R.WindowText, "#eceae4"), (R.Text, "#eceae4"), (R.ButtonText, "#eceae4"), (R.ToolTipBase, "#232627"), (R.ToolTipText, "#eceae4"), (R.PlaceholderText, "#a8a49a"), (R.Highlight, "#d9ae62"), (R.HighlightedText, "#15130c")): look.setColor(role, C(color))
+    for role, color in ((R.Window, "#e6eaee"), (R.Base, "#ffffff"), (R.AlternateBase, "#f2f5f8"), (R.Button, "#f2f5f8"), (R.WindowText, "#18212d"), (R.Text, "#18212d"), (R.ButtonText, "#18212d"), (R.ToolTipBase, "#f2f5f8"), (R.ToolTipText, "#18212d"), (R.PlaceholderText, "#52606f"), (R.Highlight, "#2a53b4"), (R.HighlightedText, "#ffffff")): look.setColor(role, C(color))
     app.setPalette(look)
     app.setApplicationName("sayplease"); app.setDesktopFileName("sayplease")
     no_peeking()
@@ -147,7 +161,7 @@ def main(start="", drive=None):
     files, only = Files(), Only()
     prof.installUrlSchemeHandler(SCHEME, files); prof.setUrlRequestInterceptor(only)
     page = Page(prof)
-    page.setBackgroundColor(QtGui.QColor("#101113"))
+    page.setBackgroundColor(QtGui.QColor("#e6eaee"))
     A = E.QWebEngineSettings.WebAttribute
     for a in (A.JavascriptCanOpenWindows, A.JavascriptCanAccessClipboard, A.LocalStorageEnabled, A.LocalContentCanAccessRemoteUrls, A.LocalContentCanAccessFileUrls, A.PluginsEnabled, A.FullScreenSupportEnabled, A.ScreenCaptureEnabled, A.WebGLEnabled):
         page.settings().setAttribute(a, False)
@@ -161,7 +175,7 @@ def main(start="", drive=None):
     pipe = Pipe(sayplease.back.emit); pipe.start()
     chan = QtWebChannel.QWebChannel(); chan.registerObject("sayplease", sayplease); page.setWebChannel(chan)
     view = QWebEngineView(); view.setPage(page); view.setContextMenuPolicy(QtCore.Qt.ContextMenuPolicy.NoContextMenu)
-    win = QtWidgets.QMainWindow(); win.setWindowTitle("SayPlease"); win.setStyleSheet("QMainWindow { background: #101113 }"); win.setCentralWidget(view)
+    win = QtWidgets.QMainWindow(); win.setWindowTitle("SayPlease"); win.setStyleSheet("QMainWindow { background: #e6eaee }"); win.setCentralWidget(view)
     room = app.primaryScreen().availableGeometry()
     w, h = (440, 520) if start == "ask" else (460, 760)
     if start == "ask":                                                             # a question floats in front, also on a tiling desktop

@@ -1,0 +1,202 @@
+/* clean up: every part on its own sheet of paper */
+.tidy-all { display: flex; flex-direction: column; gap: 14px; }
+.walk-start, .tidy { background: var(--paper); border-radius: 16px; box-shadow: var(--flat); }
+.walk-start { display: flex; flex-direction: column; gap: 10px; padding: 18px 16px 14px; text-align: center; }
+.walk-start .btn { min-height: 54px; }
+/* the next cards, waiting */
+.fan { display: flex; flex-direction: column; align-items: center; margin-bottom: 4px; }
+.fan i { width: min(264px, 100%); height: 46px; margin-top: -24px; padding: 4px 14px; border-radius: 10px; background: var(--c) var(--grain); color: var(--f); font-style: normal; text-align: left; box-shadow: var(--in-stack); }
+.fan i:first-child { margin-top: 0; width: min(216px, 82%); }
+.fan i:nth-child(2) { width: min(240px, 91%); }
+.fan i:last-child { height: 52px; }
+.fan b { display: block; font-size: 15px; line-height: 1.3; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.so-far { font-weight: 600; }
+
+.tidy { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.tidy > h2 { margin: 0; }
+.tidy > p.small { margin: -4px 0 0; }
+.tidy .line .btn:not(.quiet, .link), .tidy .lookup .btn:not(.link), .tidy .bunch-top .btn { background: var(--mist); box-shadow: none; }
+.tidy .btn:not(.quiet, .link):hover { background: var(--line); }
+.tidy .btn:disabled { opacity: .7; }
+.tidy:has(> .tidy-body:not([hidden])) > .line { position: sticky; top: 0; z-index: 2; margin: -6px -16px 0; padding: 8px 16px; background: var(--paper); box-shadow: 0 1px 0 var(--line), 0 6px 10px -8px rgb(var(--shade) / .3); } /* stays in reach while its list is open */
+.tidy > .line > .btn.quiet { margin-left: auto; margin-right: -8px; }
+.count { color: var(--muted); font-weight: 400; margin-left: auto; font-variant-numeric: tabular-nums; }
+.lookup { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.lookup.again { flex-direction: row; align-items: center; justify-content: space-between; margin: -6px 0; }
+.done { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 5px 5px 14px; background: var(--fog); border-radius: var(--r); }
+/* copies of one login, lying on each other */
+.piles { display: flex; align-items: center; gap: 14px; min-height: 44px; }
+.copies { display: grid; flex: none; padding: 0 18px 10px 0; }
+.copies .tile { grid-area: 1 / 1; box-shadow: var(--in-stack), 0 1px 3px rgb(var(--shade) / .3); }
+.copies .tile:nth-last-child(2) { translate: 9px 5px; }
+.copies .tile:nth-last-child(3) { translate: 18px 10px; }
+.copies .tile:nth-last-child(1) { order: 1; z-index: 1; }
+.tidy:has(> .tidy-body:not([hidden])) > .piles { display: none; }
+.tidy-body .picks li { display: flex; align-items: center; }
+.tidy-body .picks label { flex: 1; min-width: 0; }
+.tidy-body .picks li > .icon { margin-right: -8px; color: var(--muted); }
+.bunch { border: 0; border-top: 1px solid var(--line); min-width: 0; padding: 12px 0 8px; }
+.bunch:first-child { border-top: 0; }
+.bunch-top { display: flex; align-items: center; gap: 13px; margin-bottom: 6px; }
+.bunch-top .name, .bunch-top .sub, .copy-line .name, .copy-line .sub, .picks .name, .picks .sub { white-space: normal; overflow-wrap: anywhere; } /* nothing is cut off where one decides */
+.bunch ul { list-style: none; }
+.bunch li { display: flex; align-items: center; gap: 4px; }
+.bunch li > label, .copy-line { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 5px 10px; border-radius: var(--r); cursor: pointer; color: var(--ink); font-size: 15px; }
+.bunch li > label:hover, .copy-line:hover { background: var(--frost); }
+.bunch li > label:has(:checked) { background: var(--mist); }
+.bunch li .name { font-weight: 400; }
+.stays { font-size: 14px; color: var(--cobalt); }
+
+/* one at a time */
+.shell.whole:not(.one) { grid-template-columns: minmax(0, 1fr); }
+.shell.whole .side { display: none; }
+.shell.whole .pane { scrollbar-gutter: auto; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.walk { position: relative; z-index: 2; height: 100%; max-height: 780px; display: flex; flex-direction: column; min-height: 0; width: 100%; max-width: 940px; margin: 0 auto; }
+.walk-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 12px 8px; }
+.walk-top > .btn:first-child { justify-self: start; }
+.walk-top > .btn:last-child { justify-self: end; }
+.walk-count { color: var(--soft); font-variant-numeric: tabular-nums; }
+.walk-line { height: 3px; flex: none; border-radius: 2px; margin: 0 24px; background: var(--line); overflow: hidden; }
+.walk-line i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .3s var(--arrive); }
+
+.walk-table { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, max-content) auto auto; grid-template-areas: "pile pile" "said said" "bin keep"; align-content: center; column-gap: 14px; row-gap: 6px; padding: 12px 22px 18px; width: 100%; max-width: 464px; margin: 0 auto; }
+.pile { grid-area: pile; position: relative; display: flex; flex-direction: column; min-height: 0; }
+.walk-card { position: relative; z-index: 2; flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 0; border-radius: 18px; background: var(--paper); box-shadow: 0 10px 24px rgb(var(--shade) / .18), 0 2px 5px rgb(var(--shade) / .12); cursor: grab; touch-action: pan-y; }
+.walk-card.held { cursor: grabbing; z-index: 5; box-shadow: var(--over); }
+.walk-card.left-behind { position: absolute; inset: 0 0 auto; max-height: calc(100% - 27px); z-index: 1; }
+.walk-face { position: relative; flex: none; min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 18px 20px; border-radius: 18px 18px 0 0; background: var(--c) var(--grain); color: var(--f); box-shadow: inset 0 1px 0 rgb(255 255 255 / .28); user-select: none; }
+.walk-face h1, .walk-face .as-h1 { font-weight: 700; font-size: 30px; line-height: 1.15; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.walk-face h1.long, .walk-face .as-h1.long { font-size: 21px; letter-spacing: -.01em; }
+.walk-face h1:focus-visible { outline: none; }
+.face-open { position: absolute; top: 8px; right: 8px; display: none; color: inherit; }
+.face-open:hover { background: none; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+.face-open:focus-visible { outline-color: currentColor; }
+.walk-site { overflow-wrap: anywhere; }
+/* the next card, whole, under the top one: it shows only while the top one is off the pile */
+.beneath { position: absolute; z-index: 1; inset: 0 0 27px; overflow: hidden; border-radius: 18px; background: var(--paper); box-shadow: var(--flat); }
+.walk-paper { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 14px 20px 10px; border-radius: 0 0 18px 18px; }
+.walk-paper > * { flex: none; }
+.walk-facts { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 4px 14px; }
+.walk-facts dt { color: var(--muted); }
+.walk-facts dd { overflow-wrap: anywhere; }
+.flags { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.flags li { display: flex; gap: 10px; align-items: flex-start; color: var(--soft); }
+.flags li.bad { color: var(--danger); }
+.flags .i { margin-top: 1px; }
+.walk-card .group-box { box-shadow: none; padding: 0; border-radius: 0; border-top: 1px solid var(--line); }
+.walk-card .field { min-height: 58px; padding-block: 6px; }
+.walk-card .line { margin-top: -8px; border-top: 1px solid var(--line); padding-top: 4px; }
+.walk-card .line > .btn.quiet { margin-left: -16px; }
+/* the edges of the cards that wait, each a little narrower */
+.pile-under { position: relative; z-index: 0; flex: none; height: 27px; display: flex; flex-direction: column; } /* a layer of its own, under the next card */
+.pile-under i { display: block; flex: none; height: 27px; margin-top: -18px; border-radius: 0 0 15px 15px; background: var(--c) var(--grain); box-shadow: inset 0 -1px 0 rgb(255 255 255 / .2), 0 2px 5px rgb(var(--shade) / .22); position: relative; }
+.pile-under i:nth-child(1) { z-index: 1; margin-inline: 9px; }
+.pile-under i:nth-child(2) { margin-inline: 19px; }
+.pile-under i:nth-child(3) { z-index: -1; margin-inline: 29px; }
+
+.walk-said { grid-area: said; min-width: 0; height: 21px; text-align: center; font-size: 14px; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.slot { position: relative; display: flex; flex-direction: column; padding-top: 14px; min-width: 0; }
+.bin-slot { grid-area: bin; }
+.keep-slot { grid-area: keep; }
+.answer { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; height: 72px; font-size: 18px; font-weight: 600; transition: transform .16s var(--arrive), background-color .12s; }
+.answer:active { transform: translateY(1px) scale(.985); }
+.answer kbd { font: 400 14px var(--mono); opacity: .8; padding-left: 2px; }
+/* a bin: a rim, and sides that close towards the bottom */
+.to-bin { color: var(--danger); background: var(--mist); border-radius: 0 0 24px 24px; box-shadow: inset 0 0 0 1px var(--edge); }
+.to-bin::before { content: ""; position: absolute; inset: -2px -5px auto; height: 9px; border-radius: 5px; background: var(--edge); pointer-events: none; }
+.to-bin:hover { background: var(--frost); }
+/* a pocket */
+.to-keep { color: var(--on-leather); background: var(--leather) var(--grain); border-radius: 10px 10px 22px 22px; box-shadow: 0 6px 14px rgb(var(--shade) / .28); }
+.to-keep:hover { background-color: var(--leather-up); }
+.to-keep::before { content: ""; position: absolute; inset: 6px; border: 1px dashed var(--stitch); border-radius: 6px 6px 17px 17px; pointer-events: none; }
+.slot:has(.near, .aimed) { z-index: 6; } /* the card goes behind the one it aims at */
+.answer.near { transform: translateY(-4px); }
+.answer.aimed { transform: translateY(-4px) scale(1.05); outline: 3px solid var(--cobalt); outline-offset: 3px; }
+/* what went in sticks out a little */
+.stood { position: absolute; inset: -4px 12px auto; height: 34px; }
+.stood i { position: absolute; inset: 9px 4px 0; border-radius: 6px 6px 0 0; background: var(--c) var(--grain); box-shadow: var(--in-stack); }
+.stood i:nth-last-child(2) { inset: 4px 11px 0; }
+.stood i:nth-last-child(3) { inset: -1px 18px 0; }
+.bin-slot .stood i:nth-last-child(1) { rotate: -3deg; }
+.bin-slot .stood i:nth-last-child(2) { rotate: 4deg; }
+.bin-slot .stood i:nth-last-child(3) { rotate: -6deg; }
+.fly-clip { position: fixed; inset: 0; }
+.fly-clip .walk-card { transform-origin: 50% 50%; }
+
+/* the end */
+.walk.over .walk-said, .walk.over .slot, .walk.over .pile-under { display: none; }
+.walk.over .walk-top > .btn:first-child { visibility: hidden; }
+.walk.over .walk-table { grid-template-rows: minmax(0, max-content); grid-template-areas: "pile pile"; }
+.walk.over .walk-card { background: none; box-shadow: none; cursor: default; }
+.walk-end { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 4px; }
+.walk-end .btn { margin-top: 8px; }
+.end-pocket { width: min(280px, 100%); margin-bottom: 14px; }
+.end-cards { display: flex; flex-direction: column; margin: 0 14px; min-height: 30px; justify-content: flex-end; }
+.end-cards i { height: 40px; margin-bottom: -10px; padding: 5px 14px; border-radius: 10px 10px 0 0; background: var(--c) var(--grain); color: var(--f); font-style: normal; text-align: left; box-shadow: var(--in-stack); }
+.end-cards b { display: block; font-size: 15px; line-height: 1.3; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.end-front { position: relative; display: grid; place-items: center; height: 96px; border-radius: 16px 16px 26px 26px; background: var(--leather) var(--grain); color: var(--leather-soft); box-shadow: 0 -4px 10px rgb(var(--shade) / .2), 0 10px 22px rgb(var(--shade) / .26); }
+.end-front::before { content: ""; position: absolute; inset: 6px; border: 1px dashed var(--stitch); border-radius: 11px 11px 20px 20px; }
+.end-front .i { width: 34px; height: 34px; stroke-width: 1.4; }
+
+/* a wide window: bin, pile and pocket side by side on one table, standing on one line */
+@media (min-width: 860px) {
+  .walk { max-height: 720px; }
+  .walk-top, .walk-line { width: 100%; max-width: 868px; margin-inline: auto; }
+  .walk-top { padding-inline: 0; }
+  .walk-table { max-width: 912px; grid-template-columns: minmax(0, 1fr) minmax(0, 404px) minmax(0, 1fr); grid-template-rows: minmax(0, max-content) auto; grid-template-areas: "bin pile keep" ". said ."; column-gap: 34px; padding-top: 28px; }
+  .slot { align-self: end; margin-bottom: 27px; padding-top: 18px; }
+  .answer { height: 190px; flex-direction: column; justify-content: center; font-size: 21px; }
+  .to-bin { border-radius: 0 0 46px 46px; }
+  .to-bin::before { inset: -3px -8px auto; height: 14px; border-radius: 7px; }
+  .to-bin .i { width: 30px; height: 30px; }
+  .to-keep { border-radius: 16px 16px 40px 40px; }
+  .to-keep::before { inset: 7px; border-radius: 10px 10px 33px 33px; }
+  .stood { top: -8px; height: 46px; inset-inline: 18px; }
+  .walk.over .walk-table { grid-template-columns: minmax(0, 404px); justify-content: center; grid-template-areas: "pile"; }
+}
+
+/* a larger table where there is room for it */
+@media (min-width: 940px) and (min-height: 820px) {
+  .walk { max-width: 980px; max-height: 780px; }
+  .walk-top, .walk-line { max-width: 908px; }
+  .walk-table { max-width: 956px; grid-template-columns: minmax(0, 1fr) minmax(0, 460px) minmax(0, 1fr); padding-top: 16px; }
+  .walk-card, .walk-card .value { font-size: 16px; }
+  .walk-face { min-height: 228px; padding: 26px 28px; }
+  .walk-face h1, .walk-face .as-h1 { font-size: 40px; }
+  .walk-face h1.long, .walk-face .as-h1.long { font-size: 25px; }
+  .walk-paper { padding: 20px 26px 14px; gap: 16px; }
+  .walk-facts { grid-template-columns: 120px minmax(0, 1fr); gap: 8px 14px; }
+  .answer { height: 264px; font-size: 23px; }
+  .stood { top: -14px; height: 52px; }
+}
+
+/* a low window: everything on the table takes less room */
+@media (max-height: 600px) {
+  .walk-top { padding-block: 2px; }
+  .walk-table { padding-block: 8px 10px; row-gap: 2px; }
+  .walk-face { min-height: 0; padding-block: 11px; gap: 0; }
+  .walk-face h1, .walk-face .as-h1 { font-size: 23px; }
+  .walk-face h1.long, .walk-face .as-h1.long { font-size: 18px; }
+  .walk-paper { padding-block: 8px 4px; gap: 8px; }
+  .walk-facts { gap: 1px 14px; }
+  .walk-card .field { min-height: 48px; padding-block: 2px; }
+  .walk-card .line { display: none; }
+  .face-open { display: inline-grid; }
+  .walk-face { padding-right: 56px; }
+  .walk-said { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .pile-under { height: 18px; }
+  .beneath { bottom: 18px; }
+  .pile-under i { height: 21px; margin-top: -15px; }
+  .pile-under i:first-child { margin-top: -15px; }
+  .walk-card.left-behind { max-height: calc(100% - 18px); }
+  .slot { padding-top: 9px; }
+  .answer { height: 52px; }
+  .walk-end { gap: 6px; }
+  .end-pocket { margin-bottom: 2px; }
+  .end-cards i { height: 32px; margin-bottom: -8px; padding-block: 2px; }
+  .end-front { height: 52px; }
+}
+@media (min-width: 860px) and (max-height: 600px) {
+  .slot { margin-bottom: 18px; }
+  .answer { height: 150px; }
+}

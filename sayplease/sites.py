@@ -203,6 +203,17 @@ def card_brand(digits):
     return "card"
 
 
+_HOME_ENDINGS = ("localhost", "local", "lan", "home", "internal", "intranet", "home.arpa", "fritz.box", "test", "invalid", "example", "example.com", "example.net", "example.org")
+
+
+def local_host(host):
+    """A machine inside a home network, or an address that only exists for tests."""
+    try:
+        return not ipaddress.ip_address(host).is_global
+    except ValueError:
+        return "." not in host or any(host == e or host.endswith("." + e) for e in _HOME_ENDINGS)
+
+
 def rp_ok(rp_id, origin, allow_localhost_http=False):
     """May a page on `origin` use passkeys of `rp_id`? The same host, or a parent of it that nobody else can register names under."""
     host = split_origin(origin, allow_localhost_http)[1]

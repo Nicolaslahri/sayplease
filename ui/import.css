@@ -1,0 +1,91 @@
+/* bringing logins over, connecting Chrome */
+.import { display: flex; flex-direction: column; gap: 18px; align-items: stretch; }
+.has-actions > .import { flex: 1; }
+.import > .btn { align-self: flex-start; }
+.steps { list-style: none; counter-reset: s; }
+.steps.sheet { padding: 0 16px; }
+.steps li { counter-increment: s; position: relative; padding: 17px 0 17px 40px; }
+.steps li + li { border-top: 1px solid var(--fog); }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 15px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); font-weight: 650; font-size: 14px; }
+.copy-text { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 4px 4px 4px 13px; background: var(--frost); border-radius: var(--r); }
+.copy-text code { flex: 1; min-width: 0; font: 400 14px/1.4 var(--mono); letter-spacing: -0.02em; overflow-wrap: anywhere; user-select: all; }
+.copy-text .for-copy { flex: 1; }
+.under-path { margin-top: 10px; }
+.path { font-size: 14px; overflow-wrap: anywhere; background: var(--frost); padding: 11px 13px; border-radius: var(--r); user-select: all; }
+.status { color: var(--muted); display: flex; gap: 10px; align-items: center; padding: 0 4px; }
+.status.on { color: var(--ink); font-size: 18px; font-weight: 600; }
+.status.on .i { color: var(--cobalt); }
+.notice { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.import .big { font-size: 21px; }
+
+/* lines to tick, also used by the clean-up */
+.picks, .binlist { list-style: none; }
+.picks li { border-bottom: 1px solid var(--line); }
+.picks label { display: flex; align-items: center; gap: 13px; min-height: 62px; padding: 9px 0; cursor: pointer; color: var(--ink); font-size: 15px; }
+.picks li:has(> label > input:not(:checked)) .tile { opacity: .5; }
+.picks .name span { font-weight: 400; color: var(--muted); margin-left: 6px; font-size: 14px; }
+.state.other { color: var(--ink); white-space: normal; }
+.state.odd { color: var(--danger); }
+
+/* what was found: cards that are about to come into the wallet. A ticked one has its colour, the others stay paper. */
+.found li { border: 0; margin-bottom: -16px; }
+.found li:last-child { margin-bottom: 0; }
+.found label { position: relative; align-items: flex-start; gap: 14px; padding: 13px 16px 27px; border-radius: 15px; background: var(--c) var(--grain); color: var(--f); box-shadow: var(--in-stack); }
+.found li:last-child label { padding-bottom: 15px; }
+.found label:has(input:not(:checked)) { background: var(--paper); color: var(--ink); }
+.found .name { font-size: 18px; font-weight: 660; letter-spacing: -0.02em; line-height: 1.3; }
+.found .name span, .found .sub { color: inherit; }
+.found .state.other { font-weight: 600; }
+.found label:has(input:not(:checked)) :is(.sub, .name span) { color: var(--muted); }
+.found input[type=checkbox] { margin-top: 1px; border-color: currentColor; }
+.found input[type=checkbox]:checked { background: var(--paper); border-color: var(--paper); box-shadow: 0 0 0 1px rgb(var(--shade) / .25); }
+.found input[type=checkbox]:checked::after { border-color: var(--ink); }
+.found label:has(input:not(:checked)) input { border-color: var(--edge); }
+/* a warning keeps its red on any card */
+.found .state.odd, .found label:has(input:not(:checked)) .state.odd { align-self: flex-start; margin-top: 5px; padding: 1px 8px; border-radius: 6px; background: var(--danger-soft); color: var(--danger); }
+.found input:focus-visible { outline: none; }
+.found label:has(input:focus-visible) { outline: 3px solid var(--cobalt); outline-offset: -3px; box-shadow: inset 0 0 0 6px var(--paper), var(--in-stack); }
+
+/* a little of the wallet with cards standing in it */
+.haul { position: relative; flex: none; width: 100%; max-width: 380px; align-self: center; isolation: isolate; }
+.haul-cards { list-style: none; padding: 0 14px; }
+.haul-cards li { height: 58px; margin-bottom: -20px; padding: 7px 16px; border-radius: 15px; background: var(--c) var(--grain); color: var(--f); box-shadow: var(--in-stack); font-size: 17px; font-weight: 660; letter-spacing: -0.02em; }
+.haul-cards li > span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.haul-cards li:last-child { margin-bottom: -10px; }
+.haul-front { position: relative; display: grid; place-items: center; height: 84px; border-radius: 20px; background: var(--leather) var(--grain); color: var(--leather-soft); box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 -6px 14px rgb(var(--shade) / .26); }
+.haul-front::before { content: ""; position: absolute; inset: 6px; border: 1.5px dashed var(--stitch); border-radius: 15px; opacity: .8; pointer-events: none; }
+.haul-mark .i { width: 30px; height: 30px; display: block; }
+.haul-front .btn { position: relative; background: var(--paper); color: var(--ink); min-width: 180px; }
+.haul-front .btn:hover { background: var(--frost); }
+.haul-front :focus-visible { outline-color: var(--on-leather); }
+
+/* after adding: what is said in the middle of the room, the wallet at the bottom */
+.import.added { gap: 24px; }
+.said { display: flex; flex-direction: column; gap: 14px; margin-block: auto; }
+.said .big { text-align: center; }
+.added .haul { margin-top: auto; }
+.page:has(> .import.added) { padding-bottom: 16px !important; }
+/* a tall room: the words stand right above the cards they are about */
+@media (min-height: 700px) {
+  .import.added { gap: 30px; justify-content: center; }
+  .import.added .said, .added .haul { margin-block: 0; }
+}
+
+/* in the first start the frame scrolls by itself and is narrow */
+.entry:has(.import.choosing) { padding-bottom: 0; scroll-padding-bottom: 96px; }
+.entry-in:has(> .import.choosing) { margin-block: 0; }
+.entry-in:has(> .import.added) { margin-block: 0; min-height: 100%; }
+@media (max-height: 640px) {
+  .haul-cards li:nth-child(n+3) { display: none; }
+  .haul-cards li:nth-child(2) { margin-bottom: -10px; }
+  .haul-front { height: 68px; }
+  .import.added { gap: 16px; }
+}
+/* Chrome is connected: the card for it in the wallet, and one line about what that does */
+.linked > * { width: 100%; max-width: 420px; align-self: center; }
+.linked > .haul { max-width: 380px; }
+.linked > .btn { align-self: center; width: auto; min-width: 180px; }
+.linked .notice { text-align: center; text-wrap: balance; }
+/* the first start lays all of this on one sheet already: no sheet on a sheet */
+.beyond .import .sheet { background: none; box-shadow: none; border-radius: 0; padding-inline: 0; }
+.beyond .import .notice { padding-block: 0; }

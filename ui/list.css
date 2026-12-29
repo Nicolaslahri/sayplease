@@ -1,0 +1,165 @@
+/* The wallet: search, the stack of cards, and the pocket the cards stand in. */
+.side { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; }
+.bar { position: relative; z-index: 6; flex: none; display: flex; align-items: center; gap: 8px; padding: 14px 8px 6px 14px; }
+.find { position: relative; flex: 1; min-width: 0; }
+.find > .i { position: absolute; left: 15px; top: 14px; color: var(--muted); pointer-events: none; }
+.find input[type=search]:not([type=checkbox]) { padding: 10px 42px 10px 44px; border-color: transparent; border-radius: 24px; box-shadow: var(--flat), 0 0 0 1px rgb(var(--shade) / .05); }
+.find .clear { position: absolute; right: 4px; top: 4px; width: 40px; height: 40px; border-radius: 20px; }
+.find input:placeholder-shown ~ .clear { display: none; }
+.bar .btn.primary { min-height: 48px; padding: 0 18px 0 13px; border-radius: 24px; }
+.bar > .icon { border-radius: 21px; }
+.views { position: relative; z-index: 5; flex: none; display: flex; align-items: center; padding: 0 8px 4px 14px; gap: 6px; }
+.filters { display: flex; flex: 1; gap: 2px; min-width: 0; }
+.filters button { flex: 1; min-height: 40px; text-align: center; color: var(--muted); font-size: 15px; border-radius: 20px; }
+.filters button:hover { color: var(--ink); background: var(--mist); }
+.filters button[aria-pressed="true"] { color: #fff; font-weight: 600; background: var(--ink); }
+.filters button:focus-visible { outline-offset: -1px; }
+
+/* the stack: every card shows its strip, the next one lies on the rest of it */
+.list { position: relative; z-index: 1; flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; overflow-x: hidden; padding: 4px 3px 26px 14px; user-select: none; }
+.group { display: flex; align-items: center; justify-content: space-between; min-height: 36px; padding: 6px 4px 4px; color: var(--muted); }
+.group h2 { flex: 1; font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.group .btn { margin: -6px 0; }
+.stack-of { padding-bottom: 14px; }
+.list .row-box { --strip: 62px; --tuck: 22px; position: relative; margin-bottom: calc(var(--tuck) * -1); transition: translate .2s cubic-bezier(.3, 1.4, .5, 1), margin-left .24s var(--arrive); }
+.list .row-box:last-child { margin-bottom: 0; }
+.list .row { position: relative; display: flex; align-items: flex-start; gap: 10px; width: 100%; height: calc(var(--strip) + var(--tuck)); padding: 9px 16px 0 18px; border-radius: 15px; background: var(--c) var(--grain); color: var(--f); box-shadow: var(--in-stack); }
+.list .row-box:last-child .row { height: calc(var(--strip) + 10px); }
+.list .row-box:hover { translate: 0 -5px; }
+.moving .list .row-box:hover { translate: none; }
+.list .row-box:active { translate: 0 -9px; }
+.list .row:focus-visible { outline: none; }
+.list .row:focus-visible::after, .side:has(#search:focus) .row.hit::after { content: ""; position: absolute; left: 4px; right: 4px; top: 4px; height: calc(var(--strip) - 7px); border: 3px solid var(--f); border-radius: 12px; pointer-events: none; z-index: 1; }
+.list .row-box:last-child .row:focus-visible::after, .side:has(#search:focus) .row-box:last-child .row.hit::after { height: calc(100% - 8px); }
+.list .who { line-height: 1.26; }
+.list .name { font-size: 19px; font-weight: 660; letter-spacing: -0.02em; }
+.list .sub { color: inherit; opacity: .92; }
+.list .row > .i { color: inherit; }
+.list .kind { width: 22px; height: 22px; margin-top: 3px; }
+.marks { position: relative; flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin: -1px -4px 0 0; border-radius: 50%; background: var(--paper); color: var(--danger); }
+.marks .i { width: 18px; height: 18px; margin-top: -2px; }
+/* what can be done without opening it: on the card itself, in its colours */
+.quick { position: absolute; right: 9px; top: 4px; display: flex; gap: 2px; padding-left: 4px; border-radius: 12px; opacity: 0; pointer-events: none; background: var(--c) var(--grain); color: var(--f); }
+.quick .icon { color: inherit; }
+.quick .icon:hover { background: rgb(127 127 127 / .26); color: inherit; }
+.quick .icon:focus-visible { outline-color: currentColor; outline-offset: -3px; }
+.row-box:has(.marks, .kind) .quick { right: 44px; }
+.row-box:hover .quick, .row-box:has(:focus-visible) .quick { opacity: 1; pointer-events: auto; }
+.moving .row-box:hover:not(:has(:focus-visible)) .quick { opacity: 0; }
+.list.selecting .quick { display: none; }
+/* more than a handful: a tighter stack, name and user name in one line, a divider for every letter */
+.list.slim .row-box { --strip: 46px; --tuck: 18px; }
+.list.slim .row { padding-top: 10px; }
+.list.slim .who { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 14px; }
+.list.slim .name { flex: 0 1 auto; font-size: 17px; }
+.list.slim .sub { flex: 0 1 auto; min-width: 60px; text-align: right; }
+.list.slim .kind { margin-top: 0; }
+.list.slim .marks { width: 26px; height: 26px; margin-top: -2px; }
+.list.slim .quick { top: 2px; }
+.list.slim .row-box:is(:hover, :has(:focus-visible)) .sub { visibility: hidden; }
+.list.slim.selecting .row-box .sub { visibility: visible !important; }
+.list.slim .stack-of { padding-bottom: 6px; }
+.list.long { scroll-padding-top: 40px; }
+.list.long .group { position: sticky; top: -4px; z-index: 2; min-height: 34px; background: var(--fog) var(--grain); }
+/* beside its page, the card that is out stands a little to the side */
+.shell:not(.one) .list:not(.selecting) .row-box:has(.row:is([aria-current="true"], [aria-current=""])) { margin-left: 12px; }
+
+/* the pocket */
+.tabs { position: relative; z-index: 4; flex: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 11px 12px 9px; margin-top: -16px; background: var(--leather) var(--grain); color: var(--leather-soft); border-radius: 20px 20px 0 0; box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 -6px 16px rgb(var(--shade) / .24); }
+.tabs::before { content: ""; position: absolute; inset: 6px 7px -8px; border: 1.5px dashed var(--stitch); border-radius: 14px 14px 0 0; pointer-events: none; opacity: .8; }
+.tabs button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 52px; justify-content: center; font-size: 14px; line-height: 1.25; border-radius: 10px; }
+.tabs button:hover { color: #fff; }
+.tabs button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+.tabs button[aria-current="page"] { color: #fff; font-weight: 650; background: var(--leather-up); }
+
+.pane { min-width: 0; min-height: 0; height: 100%; overflow-y: auto; scrollbar-gutter: stable; scroll-padding: 24px 0; }
+.pane:has(.has-actions) { scroll-padding-bottom: 96px; }
+/* one column: the page takes the place of the stack, the pocket stays */
+.shell.one .pane { display: none; }
+.shell.one.open { display: flex; flex-direction: column; }
+.shell.one.open .pane { display: block; flex: 1; height: auto; order: -1; }
+.shell.one.open .side { height: auto; flex: none; }
+.shell.one.open .side > :not(.tabs) { display: none; }
+.shell.one.open.deep .side { display: none; }
+.shell.one.open .tabs { margin-top: 0; }
+.shell:not(.deep) .page-top { display: none; }
+.shell.one .tabs { grid-template-columns: repeat(4, minmax(0, 150px)); justify-content: center; }
+/* two: the wallet stands open on the left, the card that was taken out lies on the right */
+.shell:not(.one) { display: grid; grid-template-columns: 392px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.shell:not(.one) .side { background: rgb(var(--shade) / .045); }
+.shell:not(.one) .tabs { margin-inline: 10px; }
+.shell:not(.one) .item:not(.from) .page-top { display: none; } /* the list is right there */
+.shell:not(.one) .page { padding-top: 34px; }
+@media (min-width: 1300px) { .shell:not(.one) { grid-template-columns: 440px minmax(0, 1fr); } }
+/* nothing in the wallet yet: only the welcome */
+.shell.none .bar { justify-content: flex-end; }
+.shell.none :is(.find, .has-menu, .views) { display: none; }
+
+/* beside the stack, while nothing is open: what was used last lies on the table */
+.page.lately { max-width: 640px; }
+.table { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.mini { display: flex; flex-direction: column; min-width: 0; min-height: 124px; padding: 14px 16px 13px; border-radius: 15px; background: var(--c) var(--grain); color: var(--f); box-shadow: var(--lifted); transition: translate .2s cubic-bezier(.3, 1.4, .5, 1); }
+.mini:hover { translate: 0 -4px; }
+.mini:active { translate: 0 -1px; }
+.mini strong { font-size: 20px; line-height: 1.2; font-weight: 660; letter-spacing: -0.022em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.mini span { margin-top: auto; padding-top: 10px; font-size: 14px; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini time { font-size: 14px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.rest { height: 100%; display: grid; place-items: center; color: var(--muted); text-align: center; padding: 32px; }
+
+/* choosing several: chosen cards stand out of the stack */
+.list.selecting .row::before { content: ""; width: 22px; height: 22px; flex: none; margin-top: 2px; border: 2px solid currentColor; border-radius: 7px; }
+.list.selecting .row[aria-checked="true"]::before { border-color: var(--paper); background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2318212d' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.500 3.500L15.500 6.500'/%3E%3C/svg%3E") center / 20px no-repeat; }
+.list.selecting .row-box:has([aria-checked="true"]) { margin-left: 14px; }
+.list.slim.selecting .row::before { margin-top: 0; }
+.selbar { position: relative; z-index: 4; flex: none; display: flex; flex-direction: column; gap: 8px; margin-top: -14px; padding: 12px 16px 16px; background: var(--leather) var(--grain); color: #fff; border-radius: 20px 20px 0 0; box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 -6px 16px rgb(var(--shade) / .24); }
+.selbar .selcount { font-weight: 600; }
+.selbar .line .line { gap: 0; margin-right: -12px; }
+.selbar .btn.quiet { color: var(--leather-soft); }
+.selbar .btn.quiet:hover { background: var(--leather-up); color: #fff; }
+.selbar .btn:not(.quiet, .danger, .outline) { background: var(--leather-up); color: #fff; box-shadow: inset 0 0 0 1px var(--stitch); }
+.selbar .btn:not(.quiet, .danger, .outline):hover { background: var(--ink-up); }
+.selbar .btn.danger { background: var(--paper); color: var(--danger); }
+.selbar .btn:disabled { opacity: .5; }
+.selbar .btn.outline { color: #fff; box-shadow: inset 0 0 0 1.5px var(--stitch); }
+.selbar .btn.outline:hover { background: var(--leather-up); }
+.selbar .muted { color: var(--leather-soft); }
+.selbar :focus-visible { outline-color: #fff; }
+.selacts { display: grid; grid-template-columns: auto auto; gap: 8px; }
+.selacts .btn { min-width: 0; padding: 0 8px; }
+.selacts .both { grid-column: 1 / -1; }
+.selacts p { margin: 4px 0 -2px; }
+.selbar .confirm { padding: 0; }
+
+.door.nudge { margin: 4px 0 6px; min-height: 58px; }
+
+/* cards in flight */
+.fx-well { position: absolute; z-index: 0; overflow: hidden; pointer-events: none; }
+.fx-well .ghost { position: absolute !important; }
+.ghost.row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 16px 0 18px; border-radius: 15px; background: var(--c) var(--grain); color: var(--f); box-shadow: var(--in-stack); }
+.ghost.row .who { line-height: 1.26; }
+.ghost.row .name { font-size: 19px; font-weight: 660; letter-spacing: -0.02em; }
+.ghost.row .sub { color: inherit; opacity: .92; }
+.ghost.row .marks { width: 28px; height: 28px; margin: -1px -4px 0 0; }
+.flying { overflow: hidden; z-index: 2; }
+.head-copy { display: block; }
+.paper-copy { overflow: hidden; scrollbar-gutter: stable; z-index: 1; }
+.side > .paper-copy { z-index: 0; }
+.paper-copy .page-top, .side > .paper-copy .actions { visibility: hidden; }
+/* while a page passes behind the stack, the search and the filters stand in front of it */
+.shell.one .side:has(> .paper-copy) > :is(.bar, .views) { background: var(--fog) var(--grain); }
+.paper-copy.walked { background: var(--fog) var(--grain); }
+.paper-copy.walked .page-top { visibility: visible; }
+
+@media (max-height: 540px) {
+  .bar { padding-block: 8px 2px; }
+  .views { padding-bottom: 2px; }
+  .side:has(.selecting) .views, .selacts p { display: none; }
+  .selacts { grid-template-columns: repeat(3, auto) !important; gap: 6px !important; }
+  .selacts .btn.both { grid-column: auto !important; }
+  .selacts .btn { padding: 0 5px !important; font-size: 13px; }
+  .selacts .btn .i { display: none; }
+  .list .row-box { --strip: 54px; --tuck: 20px; }
+  .list .row { padding-top: 6px; }
+  .tabs { padding-block: 8px 5px; }
+  .tabs button { min-height: 44px; gap: 0; }
+}

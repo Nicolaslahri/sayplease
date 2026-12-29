@@ -1,7 +1,7 @@
 {
  "manifest_version": 3,
  "name": "SayPlease",
- "version": "0.1.2",
+ "version": "0.4.0",
  "description": "Fills in logins, codes and passkeys from the SayPlease wallet on this computer. Talks to nothing else.",
  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA18qy8tyl6mAO6kXs4SUkADl5S/V1Um5J4pZDclCj0AM6zoaCKsRNXLSQSLRfc6GYTXjfnrcUDVnIe/ZnvQ3GfajFUaFZ1NANUgNXdnNReQlSY4mHJhaF3LZvbKgGZ/N24y0E59+S92JVuqsCuq7F8SSlst/mOxWi8ip2h+TvhBFiRRYWS2tUAJZTyql9mPMSbZC+w2AC8deh8v6p1lG/0LM66zv2RNJZ8jua5AQROF2S4oObj5j+HPLL9AL6ETCPKzsHnebErbw44F/QVyPU7QMBmQqRS464pNWk5R+qPnLDRDK+Jq371xj2x5vUFNerIkLIy8FCJPNlTKAdkVkyYQIDAQAB",
  "minimum_chrome_version": "125",

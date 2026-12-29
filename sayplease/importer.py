@@ -437,6 +437,12 @@ def _bitwarden_json(doc, bag):
                 [{"id": k.get("credentialId"), "key": k.get("keyValue"), "site": k.get("rpId"), "handle": k.get("userHandle"), "user": k.get("userName")} for k in map(_d, _l(login.get("fido2Credentials")))])
 
 
+def _noted(note, extra):
+    """The note with every further field of the login under it: SayPlease has no place of its own for them, and none may get lost."""
+    lines = [f"{str(name or 'field').strip()}: {value}" for name, value in extra if isinstance(value, (str, int, float)) and not isinstance(value, bool) and str(value).strip()]
+    return "\n".join(x for x in (note if isinstance(note, str) else "", *lines) if x)
+
+
 def _proton_json(doc, bag):
     for vault in _d(doc["vaults"]).values():
         for item in map(_d, _l(_d(vault).get("items"))):
@@ -454,7 +460,12 @@ def _proton_json(doc, bag):
                 bag.skip(OTHER)
             else:
                 user = content.get("itemUsername") or content.get("username") or content.get("itemEmail")
-                bag.add(meta.get("name"), _l(content.get("urls")), user, content.get("password"), meta.get("note"), content.get("totpUri"))
+                more = [("Email", content.get("itemEmail"))] if content.get("itemEmail") != user else []
+                for f in map(_d, _l(data.get("extraFields"))):
+                    has = _d(f.get("data"))
+                    more.append((f.get("fieldName"), has.get("content") or has.get("totpUri")))
+                more += [("A passkey that has to be made again at", _d(k).get("domain") or _d(k).get("rpId") or "this site") for k in _l(content.get("passkeys"))]
+                bag.add(meta.get("name"), _l(content.get("urls")), user, content.get("password"), _noted(meta.get("note"), more), content.get("totpUri"))
 
 
 def _onepux_json(doc, bag):
@@ -481,10 +492,18 @@ def _onepux_json(doc, bag):
                     continue
                 over, det = _d(item.get("overview")), _d(item.get("details"))
                 fields = {_d(f).get("designation"): _d(f).get("value") for f in _l(det.get("loginFields"))}
-                otp = next((v for s in _l(det.get("sections")) for f in _l(_d(s).get("fields")) if (v := _d(_d(f).get("value")).get("totp"))), "")
+                otp, more = "", [(f.get("name"), f.get("value")) for f in map(_d, _l(det.get("loginFields"))) if f.get("designation") not in ("username", "password") and f.get("fieldType") in ("T", "E", "N", "P", "TEL", "U")]
+                for f in (_d(f) for s in _l(det.get("sections")) for f in _l(_d(s).get("fields"))):
+                    kind, value = next(iter(_d(f.get("value")).items()), ("", ""))
+                    if kind == "totp" and value and not otp:
+                        otp = value
+                    elif isinstance(value, dict):          # an address, an e-mail with its provider
+                        more.append((f.get("title"), ", ".join(str(x) for x in value.values() if isinstance(x, (str, int)) and x)))
+                    else:
+                        more.append((f.get("title"), value))
                 urls = [over.get("url")] + [_d(u).get("url") for u in _l(over.get("urls"))]
                 bag.add(over.get("title"), urls, fields.get("username"), fields.get("password") or det.get("password"),
-                        det.get("notesPlain"), otp)
+                        _noted(det.get("notesPlain"), more), otp)
 
 
 def _loads(text):

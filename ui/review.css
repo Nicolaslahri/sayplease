@@ -1,0 +1,104 @@
+/* check-up: every login is a small card in the pocket, the higher the sooner it needs you */
+.cu-wallet { flex: none; }
+.cu-cards { display: flex; justify-content: center; align-items: flex-end; gap: 12px; height: 80px; padding: 0 16px; overflow: hidden; }
+.cu-run { display: flex; align-items: flex-end; min-width: 3px; height: 100%; }
+.cu-run b { display: block; padding-top: 5px; overflow: hidden; text-align: center; font-weight: 700; font-size: 14px; line-height: 1.2; color: var(--f); }
+.cu-run i { font-style: normal; flex: 1 1 0; min-width: 0; margin-right: 3px; border-radius: 6px 6px 0 0; background: var(--c) var(--grain); box-shadow: inset 0 1px 0 rgb(255 255 255 / .34), inset 0 0 0 1px rgb(var(--shade) / .14); }
+.cu-run i:last-child { margin-right: 0; }
+.cu-run:has(:nth-child(30)) i { margin-right: 0; border-radius: 3px 3px 0 0; }
+.cu-run.bad i { height: 100%; }
+.cu-run.twice i { height: 62px; }
+.cu-run.aged i { height: 46px; }
+.cu-run.fine i { height: 34px; }
+.cu-pocket { position: relative; z-index: 1; margin-top: -12px; padding: 15px 18px 14px; background: var(--leather) var(--grain); color: #fff; border-radius: 18px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 -4px 10px rgb(var(--shade) / .2), var(--flat); }
+.cu-pocket::before { content: ""; position: absolute; inset: 6px; border: 1.5px dashed var(--stitch); border-radius: 13px; opacity: .8; pointer-events: none; }
+.cu-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; list-style: none; font-size: 14px; }
+.cu-key li { display: flex; align-items: center; gap: 7px; min-height: 24px; white-space: nowrap; }
+.cu-glyph { display: inline-flex; flex: none; align-items: flex-end; width: 11px; height: 18px; }
+.cu-glyph i { width: 100%; border-radius: 3px 3px 0 0; background: currentColor; }
+.cu-glyph.bad i { height: 18px; }
+.cu-glyph.twice i { height: 13px; }
+.cu-glyph.aged i { height: 9px; }
+.cu-glyph.fine i { height: 4px; border-radius: 2px 2px 0 0; }
+h2 > .cu-glyph.bad { color: var(--danger); }
+h2 > .cu-glyph.twice { color: #b98100; }
+/* hundreds of logins: one card for each part, its colour says what it is */
+.cu-piles { display: flex; align-items: flex-end; gap: 8px; padding: 0 16px; }
+.cu-pile { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 24px; border: 0; border-radius: 12px 12px 0 0; text-align: left; font: inherit; font-size: 15px; line-height: 1.25; background: var(--c) var(--grain); color: var(--f); box-shadow: inset 0 1px 0 rgb(255 255 255 / .34), inset 0 0 0 1px rgb(var(--shade) / .14), 0 -4px 10px rgb(var(--shade) / .12); }
+.cu-pile strong { font-size: 32px; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.cu-pile.bad { min-height: 140px; --c: var(--s-tomato); --f: #fff; }
+.cu-pile.twice { min-height: 122px; --c: var(--s-sun); --f: var(--ink); }
+.cu-pile.aged { min-height: 112px; --c: var(--s-chalk); --f: var(--ink); }
+.cu-pile.fine { min-height: 102px; --c: var(--s-pine); --f: #fff; }
+button.cu-pile { cursor: pointer; transition: translate .18s var(--arrive); }
+button.cu-pile:hover { translate: 0 -4px; }
+.cu-wallet.crowd .cu-pocket { text-align: center; }
+h2 > .cu-glyph.aged { color: var(--edge); }
+
+/* nothing wrong: the cards held open like a hand, above the pocket */
+.cu-calm h1 { text-align: center; }
+.cu-hand { position: relative; height: 188px; clip-path: inset(-60px -60px 0 -60px); }
+.cu-hand i { position: absolute; left: calc(50% - 40px); top: 28px; width: 80px; height: 200px; padding: 8px 9px; border-radius: 10px; transform-origin: 50% 100%; background: var(--c) var(--grain); color: var(--f); box-shadow: inset 0 1px 0 rgb(255 255 255 / .34), inset 0 0 0 1px rgb(var(--shade) / .1), -2px 0 8px rgb(var(--shade) / .18); }
+.cu-hand b { font-style: normal; font-weight: 700; font-size: 17px; line-height: 1.2; }
+.cu-wallet.calm .cu-pocket { margin-top: -34px; padding-block: 20px; }
+.cu-all { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 17px; }
+
+/* the groups: rows on white paper */
+.cu-why { margin: -4px 0 8px; }
+.cu-rows { padding: 6px 8px; }
+.cu-rows + .cu-rows { margin-top: 10px; }
+.cu-rows > p { padding: 6px 8px 8px; }
+.cu-rows > .small-btn { margin: 2px 0; }
+/* one password for several: their cards lie on each other, as in the wallet */
+.cu-shared .row { align-items: stretch; min-height: 54px; padding-block: 0; }
+.cu-shared .row > .i { align-self: center; }
+.cu-rows .name, .cu-rows .sub { white-space: normal; overflow-wrap: anywhere; }
+.cu-rows .row { padding-block: 9px; }
+.cu-rows.cu-shared .row { padding-block: 0; }
+.cu-shared .who { padding-block: 7px; }
+.cu-shared .who { justify-content: center; }
+.cu-shared .tile { position: relative; align-self: stretch; height: auto; margin-bottom: -12px; place-items: start center; padding-top: 9px; border-radius: 9px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .34), inset 0 0 0 1px rgb(var(--shade) / .1), var(--flat); }
+.cu-shared .row + .row .tile { box-shadow: inset 0 1px 0 rgb(255 255 255 / .34), inset 0 0 0 1px rgb(var(--shade) / .1), 0 -2px 7px rgb(var(--shade) / .34); }
+.cu-shared .row:not(:has(+ .row)) .tile { margin-bottom: 4px; }
+.cu-shared .row:first-of-type .tile { margin-top: 4px; }
+
+.cu-leaks { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; padding-block: 14px; }
+.cu-leaks > div { flex: 1 1 210px; min-width: 0; }
+.cu-leaks h2 { margin-bottom: 2px; }
+.cu-bare { padding-block: 6px; }
+.cu-bare > .fold { width: 100%; margin: 0; padding: 0 8px; }
+.cu-bare > .fold-body { padding: 0 0 4px; gap: 6px; }
+.cu-bare > .fold-body > p { padding: 2px 8px 0; }
+
+/* a page without an address says so beside its button (item.js) */
+.ask-line { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 22px; border-top: 1px solid var(--line); }
+.group-box + .ask-line { border-top: 0; padding-top: 0; }
+
+/* the bin: cards that were thrown away, lying as they fell */
+.binned { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+.bin-card { display: flex; flex-wrap: wrap; align-items: flex-end; align-content: center; min-height: 112px; gap: 12px; padding: 16px 14px 14px 20px; border-radius: 17px; background: var(--c) var(--grain); color: var(--f); box-shadow: var(--lifted); rotate: -.9deg; }
+.binned li:nth-child(even) .bin-card { rotate: .8deg; }
+.bin-words { flex: 1 1 190px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.bin-name { font-size: 20px; line-height: 1.2; font-weight: 660; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.bin-days { font-size: 14px; }
+.bin-acts { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.bin-acts .icon { color: inherit; }
+.bin-acts .icon:hover { background: rgb(127 127 127 / .26); }
+.bin-card :focus-visible { outline-color: currentColor; }
+.binned li > .confirm { width: auto; margin-top: 12px; padding: 16px; background: var(--paper); border-radius: 16px; box-shadow: var(--flat); animation: drop .22s var(--arrive); transform-origin: top; }
+.bin-empty .bin-pocket { position: relative; width: 190px; height: 118px; margin-bottom: 14px; }
+.bin-pocket i { position: absolute; left: 30px; right: 30px; top: 0; height: 90px; border: 2px dashed var(--edge); border-radius: 12px; }
+.bin-pocket b { position: absolute; left: 0; right: 0; bottom: 0; height: 66px; border-radius: 18px 18px 14px 14px; background: var(--leather) var(--grain); box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), var(--flat); }
+.bin-pocket b::after { content: ""; position: absolute; top: 0; left: calc(50% - 24px); width: 48px; height: 17px; border-radius: 0 0 24px 24px; background: var(--fog) var(--grain); } /* where a thumb takes a card out */
+.bin-pocket b::before { content: ""; position: absolute; inset: 6px; border: 1.5px dashed var(--stitch); border-radius: 12px; opacity: .8; }
+@media (max-height: 540px) {
+  .cu-cards { height: 62px; }
+  .cu-run.twice i { height: 48px; }
+  .cu-run.aged i { height: 36px; }
+  .cu-run.fine i { height: 30px; }
+  .cu-hand { height: 118px; }
+  .bin-empty .bin-pocket { height: 82px; margin-bottom: 6px; }
+  .bin-pocket i { height: 62px; }
+  .bin-pocket b { height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) { .binned li > .confirm { animation: none; } }

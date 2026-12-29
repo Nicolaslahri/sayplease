@@ -1,0 +1,177 @@
+/* first start and unlock */
+.entry { height: 100%; overflow-y: auto; display: flex; padding: 32px 24px; }
+.entry-in { width: 100%; max-width: 376px; margin: auto; display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+.entry-in.broad { max-width: 440px; gap: 18px; margin-top: max(0px, min(14vh, 140px)); }
+.entry-in.broad .back { align-self: flex-start; margin: 0 0 -8px -12px; }
+.entry-top { display: flex; flex-direction: column; gap: 14px; margin-bottom: 8px; }
+.entry-in form { display: flex; flex-direction: column; gap: 8px; }
+.entry-in form > .btn.wide { margin-top: 12px; }
+.entry-in form > .error.room + .btn.wide { margin-top: 0; }
+.entry-in form > .note-line + .btn.wide { margin-top: 4px; }
+.entry-in form > label:not(:first-child) { margin-top: 8px; }
+.entry-in:not(.broad) > .btn.quiet { align-self: center; }
+.lead { color: var(--soft); margin: -6px 0 8px; }
+.steps-in { margin-bottom: 10px; border-top: 1px solid var(--line); }
+.steps-in .step { margin: 0; width: 100%; border-radius: 0; border-bottom: 1px solid var(--line); padding: 14px 4px; }
+.steps-in .step strong { font-weight: 600; }
+.steps-in .step > .i:first-child { color: var(--cobalt); width: 24px; height: 24px; }
+/* the one real paper: a fine sheet with a folded corner, the key written on it */
+.paper { position: relative; background: var(--paper) var(--grain); color: var(--ink); padding: 22px 24px; border-radius: 3px; display: flex; flex-direction: column; gap: 16px; text-align: center; user-select: text; box-shadow: 0 1px 2px rgb(var(--shade) / .2), 0 14px 28px -12px rgb(var(--shade) / .38); }
+.paper::after { content: ""; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 22px 22px 0; border-color: transparent var(--fog) var(--mist) transparent; filter: drop-shadow(-1px 1px 1px rgb(var(--shade) / .22)); }
+.paper .heading { font-weight: 650; }
+.paper .key { font: 400 23px/1 var(--mono); padding: 20px 0; border-block: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 0; }
+/* four groups, then three, each on its own ruled line */
+.paper .key span { flex: none; width: calc(4ch + 22px); }
+.paper .key span::after { content: ""; display: block; margin: 7px 8px 0; border-bottom: 1px solid var(--line); }
+.paper .key { max-width: calc(16ch + 88px + 1px); width: 100%; margin-inline: auto; }
+.paper .small { color: var(--muted); }
+.page .paper { max-width: 400px; }
+.gone .mark { margin-left: 0; }
+
+/* the closed wallet: every measure in em, so a smaller one is only a smaller letter size */
+.wallet { position: relative; width: 30em; height: 20em; flex: none; align-self: center; font-size: 10px; }
+.wallet.small { font-size: 5.4px; }
+.wallet > * { position: absolute; }
+.wallet-back { inset: 3.2em 0 0; border-radius: 2em 2em 2.4em 2.4em; background: var(--leather-deep) var(--grain); box-shadow: 0 1.8em 2.6em -.6em rgb(var(--shade) / .42), 0 .3em .8em rgb(var(--shade) / .2); }
+/* the slots the cards sit in */
+.wallet-back::before { content: ""; position: absolute; left: .8em; right: .8em; top: .8em; height: 3em; border: 1px dashed var(--stitch); border-bottom: 0; border-radius: 1.4em 1.4em 0 0; opacity: .55; }
+.peek { left: 1.8em; right: 1.8em; height: 11em; border-radius: 1.2em; background: var(--c) var(--grain); box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), inset 0 0 0 1px rgb(var(--shade) / .1), 0 -.2em .7em rgb(var(--shade) / .32); }
+.peek:nth-child(2) { top: .6em; }
+.peek:nth-child(3) { top: 2.5em; }
+.peek:nth-child(4) { top: 4.4em; }
+.peek:nth-child(5) { top: 6.3em; }
+.wallet-front { left: 0; right: 0; bottom: 0; height: 11.4em; border-radius: 1.1em 1.1em 2.4em 2.4em; background: var(--leather) var(--grain); color: var(--leather-soft); box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), inset 0 -.3em 0 rgb(var(--shade) / .45), 0 -.4em 1em rgb(var(--shade) / .38); }
+.wallet-front::before { content: ""; position: absolute; inset: .7em; border: 1px dashed var(--stitch); border-radius: .6em .6em 1.8em 1.8em; }
+.wallet-name { position: absolute; left: 50%; bottom: 1.25em; height: 3.7em; transform: translateX(-50%); }
+/* the half of the press stud that is sewn on the front */
+.pin { position: absolute; left: calc(50% - .65em); top: 2.55em; width: 1.3em; height: 1.3em; border-radius: 50%; background: var(--stitch); box-shadow: inset 0 0 0 .3em var(--leather-up), 0 1px 0 rgb(255 255 255 / .14); }
+.strap { left: calc(50% - 2.9em); top: 6.9em; width: 5.8em; height: 7.4em; border-radius: .7em .7em 2.9em 2.9em; background: var(--leather-up) var(--grain); transform-origin: top; box-shadow: inset 0 1px 0 rgb(255 255 255 / .24), inset 0 -.25em 0 rgb(var(--shade) / .4), 0 .5em .9em rgb(var(--shade) / .42); }
+.strap::before { content: ""; position: absolute; inset: .5em; border: 1px dashed var(--stitch); border-radius: .5em .5em 2.3em 2.3em; }
+.strap i { position: absolute; left: calc(50% - 1em); bottom: 1.1em; width: 2em; height: 2em; border-radius: 50%; background: var(--leather-soft); box-shadow: inset 0 0 0 .34em var(--frost), inset 0 0 0 .46em var(--stitch), 0 .2em .4em rgb(var(--shade) / .6); }
+/* a new wallet lies open: the strap thrown back over the top, its half of the stud showing */
+.wallet.empty { margin-top: 2.6em; }
+.wallet.empty .strap { transform: translateY(-2.6em) perspective(700px) rotateX(-180deg); z-index: -1; box-shadow: inset 0 -1px 0 rgb(255 255 255 / .24); }
+.wallet.empty .strap i { background: var(--leather-deep); box-shadow: inset 0 0 0 .34em var(--stitch); }
+
+/* locked */
+.entry.lock { padding: 16px 24px; }
+.lock .entry-in { gap: 8px; }
+.lock .entry-top { align-items: center; gap: 22px; margin: 0; text-align: center; }
+.lock .hold { display: flex; flex-direction: column; gap: 6px; }
+.lock .hold > .btn { align-self: center; }
+.lock form { gap: 6px; }
+.lock .tick-line { align-self: center; padding: 0; }
+.lock form .tick-line input { min-height: 0; }
+.lock form input { min-height: 50px; font-size: 17px; }
+.lock .peek-in .icon { top: 5px; }
+.lock form > .error.room + .btn.wide { margin-top: 2px; }
+.lock .btn.primary:disabled, .lock .btn.primary:disabled:hover { background: var(--ink-up); color: #fff; cursor: default; }
+/* what flies away when the wallet opens keeps its place without its own entrance */
+.entry.leaving { background: none; }
+.entry.paper-only :not(.paper, .paper *) { visibility: hidden; }
+.entry.paper-only .paper, .entry.paper-only .paper * { visibility: visible; }
+/* the words of the sections, riding on the leather before the pocket takes over */
+.tabs.words { position: absolute; left: 50%; top: 0; margin: 0; translate: -50% 0; background: none; box-shadow: none; }
+.tabs.words::before { display: none; }
+
+/* the first start */
+.entry.first { padding: 18px 24px; }
+.first .entry-in { gap: 10px; text-align: center; }
+.first .wallet { font-size: 7px; margin-bottom: 6px; }
+.first .lead { margin: -4px 0 6px; }
+.first form { text-align: left; }
+.first .btn.primary[aria-busy]:disabled { background: var(--ink-up); color: #fff; }
+.entry .paper .key { column-gap: 0; }
+.ready .wallet { font-size: 8px; margin-bottom: 10px; }
+.ready .steps-in { background: var(--paper); border-radius: 16px; box-shadow: var(--flat); border: 0; padding: 4px 14px; margin-bottom: 8px; text-align: left; }
+.ready .steps-in .step { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ready .steps-in .step:last-child { border-bottom: 0; }
+.ready .steps-in .step:hover { background: none; }
+.ready .steps-in .step:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.beyond .entry-in { text-align: left; gap: 16px; margin-top: max(0px, min(10vh, 100px)); }
+.beyond .entry-in.broad > .import { background: var(--paper); border-radius: 16px; box-shadow: var(--flat); padding: 20px 16px; }
+.beyond .has-actions > .import { padding-bottom: 0; }
+
+
+/* locked while a question waits: the bubble where it will be, and the pocket the answers will sit in */
+.entry.asked { padding: 0; animation: none; }
+.entry.asked .entry-in { height: 100%; max-width: 488px; margin: 0 auto; padding: 0; gap: 0; }
+.entry.asked .entry-top { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: stretch; text-align: left; margin: 0; }
+.entry.asked .ask-in { height: auto; min-height: 0; padding: var(--lift) 24px 0; }
+.entry.asked .hold { flex: none; margin-top: auto; padding: 22px 24px 12px; position: relative; border-radius: 22px 22px 0 0; background: var(--leather) var(--grain); color: var(--on-leather); box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 -4px 14px rgb(var(--shade) / .2); }
+.entry.asked .hold::before { content: ""; position: absolute; inset: 6px 6px 0; border: 1px dashed var(--stitch); border-bottom: 0; border-radius: 17px 17px 0 0; pointer-events: none; }
+.entry.asked .hold > * { position: relative; }
+.entry.asked form { margin: 0; }
+.entry.asked label { color: var(--leather-soft); }
+.entry.asked .error { color: var(--s-rose); }
+.entry.asked .hold .btn.primary { background: var(--paper); color: var(--ink); }
+.entry.asked .hold .btn.quiet { color: var(--leather-soft); margin: 0; }
+.entry.asked .hold .btn.quiet:hover { background: var(--leather-up); color: var(--on-leather); }
+.entry.asked .hold :focus-visible { outline-color: var(--on-leather); }
+.entry.asked .hold input:focus-visible { outline: 3px solid var(--on-leather); outline-offset: 1px; }
+
+/* a tall window: the pocket follows what was said and is closed at the bottom too, as it is around the answers */
+@media (min-height: 660px) {
+  .entry.asked .hold { margin: 24px 14px 0; padding: 20px 22px; border-radius: 22px 22px 30px 30px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), inset 0 -3px 0 rgb(var(--shade) / .45), 0 -4px 14px rgb(var(--shade) / .3), 0 18px 28px -10px rgb(var(--shade) / .42); }
+  .entry.asked .hold::before { bottom: 7px; border-bottom: 1px dashed var(--stitch); border-radius: 17px 17px 24px 24px; }
+}
+@media (min-height: 900px) {
+  .wallet { font-size: 12px; }
+}
+@media (max-height: 540px) {
+  .wallet { font-size: 8px; }
+  .entry.lock:not(.asked) { padding-block: 10px; }
+  .lock .entry-top { gap: 14px; }
+  .lock h1 { font-size: 23px; }
+  .entry.asked .hold { padding-block: 14px 6px; }
+  .entry.asked .hold form { gap: 4px; }
+}
+@media (max-height: 460px) {
+  .wallet { font-size: 6.6px; }
+  .entry.lock:not(.asked) { padding-block: 6px; }
+  .lock .entry-in { gap: 4px; }
+  .lock .entry-top { gap: 8px; }
+  .lock h1 { font-size: 21px; }
+  .lock form { gap: 3px; }
+  .lock .hold { gap: 2px; }
+  .lock form input { min-height: 44px; font-size: 16px; }
+  .lock .peek-in .icon { top: 2px; }
+  .lock .hold .btn.wide { min-height: 44px; margin-top: 0; }
+  .lock .hold > .btn.quiet { min-height: 40px; }
+  .entry.asked .hold { padding-block: 10px 2px; }
+}
+
+@media (min-height: 900px) {
+  .first .wallet, .ready .wallet { font-size: 10px; }
+}
+
+/* the first start in a smaller window: first the wallet gets smaller, then it steps aside */
+@media (max-height: 640px) {
+  .entry.first { padding-block: 10px; }
+  .first .entry-in { gap: 6px; }
+  .first .wallet { font-size: 4.6px; margin-bottom: 2px; }
+  .first h1 { font-size: 23px; }
+  .first .lead { margin: -2px 0 2px; line-height: 1.4; }
+  .first form { gap: 4px; }
+  .first form input { min-height: 44px; }
+  .first form .peek-in .icon { top: 2px; }
+  .first form > label:not(:first-child) { margin-top: 0; }
+  .first form > .note-line + .btn.wide { margin-top: 0; min-height: 44px; }
+  .ready .wallet { font-size: 6px; margin-bottom: 6px; }
+  .ready .steps-in .step { padding: 8px 0; }
+  .beyond .entry-in.broad { gap: 8px; margin-top: 0; }
+  .beyond .entry-in.broad > .import { padding: 14px; gap: 10px; }
+  .beyond .import .steps { gap: 8px; }
+}
+@media (max-height: 460px) {
+  .choose .wallet { display: none; }
+  .choose.renew .entry-in { gap: 4px; }
+  .renew h1 { font-size: 21px; }
+  .first .lead { font-size: 14px; }
+  .ready .wallet { font-size: 5.8px; margin-bottom: 0; }
+  .ready .entry-in { gap: 6px; }
+  .key-page h1 { font-size: 21px; }
+  .key-page .paper { padding: 12px 18px; gap: 8px; }
+  .key-page .paper .key { padding: 10px 0; gap: 8px 0; font-size: 21px; }
+  .key-page .paper .key span::after { margin-top: 4px; }
+}

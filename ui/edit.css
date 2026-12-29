@@ -1,0 +1,78 @@
+/* adding and changing: one writes on the card, the rest on white paper, the buttons sit in the leather of the pocket */
+.edit { display: flex; flex-direction: column; gap: 14px; }
+.written { display: flex; flex-direction: column; gap: 20px; padding: 18px 16px 20px; background: var(--paper); border-radius: 16px; box-shadow: var(--flat); }
+.written.folding { gap: 0; padding-block: 4px; }
+.written.folding .fold { width: 100%; }
+.written.folding .fold-body { padding-block: 10px 14px; }
+.control { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.control > .control { gap: 6px; }
+.control > .btn { align-self: flex-start; }
+.control > .btn.link { margin-left: -8px; padding: 0 8px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* the title stands beside Back, so the card lies where the opened login has it */
+.edit-page .page-top { display: grid; grid-template-columns: 1fr auto 1fr; margin-right: -11px; }
+.edit-page .page-top .back { justify-self: start; }
+.edit-page .page-top h1 { font-size: 17px; letter-spacing: -0.01em; white-space: nowrap; }
+
+/* the card being written: the same measures as the opened one, so nothing moves after Save */
+.bigcard.writing { padding-right: 22px; flex-wrap: nowrap; gap: 0 12px; cursor: text; transition: background-color .2s, color .2s; }
+.writing .card-words { flex: 1; gap: 14px; overflow-wrap: anywhere; }
+.writing .card-name { font-size: 32px; line-height: 1.12; font-weight: 690; letter-spacing: -0.03em; text-wrap: balance; }
+.writing .card-name.long { font-size: 24px; line-height: 1.18; letter-spacing: -0.02em; }
+.writing .blank { opacity: .84; }
+.writing .card-name.blank { font-weight: 560; }
+.card-kind { position: absolute; top: 24px; right: 22px; width: 24px; height: 24px; }
+.writing:not(.login) .card-name { padding-right: 36px; }
+.writing.key .card-more { display: flex; flex-direction: column; }
+.writing.note .card-more { white-space: pre-wrap; line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.writing .card-num { font-size: 22px; line-height: 1.4; white-space: nowrap; overflow: hidden; }
+.card-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.card-foot p { display: flex; flex-direction: column; min-width: 0; }
+.card-foot p:last-child { flex: none; }
+.card-foot small { color: inherit; opacity: .86; }
+.card-foot span { min-height: 23px; }
+.writing.card .card-words { gap: 10px; }
+
+/* the pocket */
+:is(.edit-page, .import) .actions { margin-left: -11px; padding: 14px 16px 12px; border: 0; border-radius: 20px 20px 0 0; background: var(--leather) var(--grain); color: var(--on-leather); box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 -4px 14px rgb(var(--shade) / .26); }
+:is(.edit-page, .import) .actions::before { content: ""; position: absolute; inset: 6px 6px 0; border: 1px dashed var(--stitch); border-bottom: 0; border-radius: 15px 15px 0 0; pointer-events: none; }
+:is(.edit-page, .import) .actions-in { position: relative; }
+:is(.edit-page, .import) .actions .line { flex-wrap: nowrap; justify-content: space-between; gap: 12px; }
+:is(.edit-page, .import) .actions .btn { background: transparent; color: var(--on-leather); box-shadow: inset 0 0 0 1px var(--stitch); }
+:is(.edit-page, .import) .actions .btn:hover { background: var(--leather-up); }
+:is(.edit-page, .import) .actions .btn.primary { background: var(--paper); color: var(--ink); box-shadow: 0 2px 6px rgb(var(--shade) / .4); min-width: 148px; }
+:is(.edit-page, .import) .actions .btn.primary:hover { background: var(--frost); }
+:is(.edit-page, .import) .actions .btn.primary:disabled { background: var(--leather-up); color: var(--leather-soft); box-shadow: none; }
+:is(.edit-page, .import) .actions .btn.danger { background: var(--paper); color: var(--danger); box-shadow: none; }
+:is(.edit-page, .import) .actions .btn.outline { min-width: 120px; }
+:is(.edit-page, .import) .actions :focus-visible { outline-color: var(--on-leather); }
+:is(.edit-page, .import) .actions .error { padding: 8px 12px; border-radius: 10px; background: var(--paper); }
+
+/* the password maker: its own piece of paper, under the box */
+.maker { overflow: clip; overflow-clip-margin: 2px; flex: none; }
+.maker:empty { display: none; }
+.generator { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; background: var(--paper); border-radius: 16px; box-shadow: var(--flat); }
+/* room for the longest one is kept, so the slider does not move away under the hand */
+.made { display: grid; align-content: center; min-height: 58px; font-size: 20px; line-height: 1.4; overflow-wrap: anywhere; }
+.generator .made-acts { flex-wrap: nowrap; }
+.generator .made-acts .btn { flex: 1; }
+.generator .segments { margin: 4px 0 0; padding: 0; }
+.generator .segments legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.length { display: flex; align-items: center; gap: 14px; }
+.length label { flex: none; min-width: 108px; color: var(--ink); }
+.length input { flex: 1; min-width: 0; }
+.dig { color: var(--cobalt); }
+.sym { color: var(--s-pine); }
+.pw-fly { position: fixed; height: 40px; padding: 0 10px; line-height: 40px; white-space: nowrap; overflow: hidden; color: var(--ink); background: var(--paper); border-radius: 9px; }
+
+@media (max-height: 540px) {
+  .bigcard.writing { min-height: 118px; }
+  .writing .card-words { gap: 8px; }
+  .writing .card-name { font-size: 26px; }
+  .writing .card-name.long { font-size: 21px; }
+  :is(.edit-page, .import) .actions { padding: 11px 16px 8px; }
+  :is(.edit-page, .import) .actions .btn { min-height: 40px; }
+  .generator { gap: 4px; padding-block: 8px; }
+  .made { min-height: 66px; font-size: 17px; line-height: 1.3; }
+}
